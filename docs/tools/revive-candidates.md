@@ -20,7 +20,7 @@ for [`x300tx`](../x300tx/revive.md) `-S PRN:revive` runs.
 ## Build
 
 ```bash
-make revive_candidates
+make revive_candidates ubx_tcp_bridge
 ```
 
 `revive_candidates` has no SDR library dependency (no UHD or libbladeRF needed).
@@ -30,7 +30,7 @@ make revive_candidates
 You can exclude currently visible satellites using any one of three mutually exclusive
 sources (optionally combined with `--obs-prns`):
 
-1. **Live ZED-F9K / ZED-F9P UBX (recommended)** via [`tools/ubx_tcp_bridge.py`](ubx-tcp-bridge.md):
+1. **Live ZED-F9K / ZED-F9P UBX (recommended)** via [`ubx_tcp_bridge`](ubx-tcp-bridge.md):
    - Pass `--ublox-tcp <host:port>` (or `--ublox-replay <file>` to inspect a saved capture).
    - Reads `NAV-SIG` GPS L1 C/A (`NAV-SAT` fallback when `NAV-SIG` is not output), `RXM-SFRBX`
      for live ephemeris, and `NAV-TIMEGPS` for current GPS week and TOW.
@@ -46,11 +46,11 @@ sources (optionally combined with `--obs-prns`):
 
 ## Quick Examples
 
-### Live ZED-F9K / ZED-F9P over `ubx_tcp_bridge.py`
+### Live ZED-F9K / ZED-F9P over `ubx_tcp_bridge`
 
 ```bash
 # Terminal 1: start read-only USB -> TCP bridge
-/usr/bin/python3 tools/ubx_tcp_bridge.py \
+./ubx_tcp_bridge \
   --serial /dev/cu.usbmodem11301 --baud 115200 \
   --host 127.0.0.1 --port 5019
 
@@ -121,7 +121,7 @@ Do not commit real NTRIP credentials into checked-in scripts or docs:
 
 | Option | Default | Description |
 |---|---|---|
-| `--ublox-tcp <host:port>` | — | Connect to `tools/ubx_tcp_bridge.py`. Mutually exclusive with `--rtcm-host` and `--ublox-replay`. |
+| `--ublox-tcp <host:port>` | — | Connect to `ubx_tcp_bridge`. Mutually exclusive with `--rtcm-host` and `--ublox-replay`. |
 | `--ublox-warmup-sec <sec>` | `36` | Sampling duration in `[1, 300]` seconds (36 s covers one full 30 s SF1–SF3 LNAV cycle). |
 | `--ublox-min-quality <1-7>` | `4` | Minimum peak `NAV-SIG` (or `NAV-SAT`) `qualityInd` counted as `LIVE_OBS` (`4` = code locked and time synchronized). Peak qualities in `[2, min-1]` are flagged as `LIVE_WEAK`. |
 | `--ublox-record <file>` | — | Save raw UBX bytes to `<file>` and arrival timestamps to `<file>.rx.csv`. Requires `--ublox-tcp`. |
@@ -172,5 +172,5 @@ Do not commit real NTRIP credentials into checked-in scripts or docs:
 ## Related Pages
 
 - [Revive](../x300tx/revive.md) — how revive transforms a past ephemeris into the current epoch.
-- [Commands](../x300tx/commands.md) — full Hanoi revive workflow using `revive_candidates` + `ubx_tcp_bridge.py` + `x300tx`.
-- [`ubx_tcp_bridge.py`](ubx-tcp-bridge.md) — read-only USB-to-TCP UBX bridge.
+- [Commands](../x300tx/commands.md) — full Hanoi revive workflow using `revive_candidates` + `ubx_tcp_bridge` + `x300tx`.
+- [`ubx_tcp_bridge`](ubx-tcp-bridge.md) — read-only USB-to-TCP UBX bridge.

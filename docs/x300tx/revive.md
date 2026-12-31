@@ -98,7 +98,7 @@ estimates. Absolute GPS-to-RF alignment remains unverified. See the
 
 `revive_candidates` accepts a frozen RINEX, explicit GPS-calendar epoch,
 position, and an observed-PRN source: `--ublox-tcp host:port` (live ZED-F9K/F9P
-through `tools/ubx_tcp_bridge.py`), legacy Trimble RTCM, or a manual `--obs-prns`
+through `ubx_tcp_bridge`), legacy Trimble RTCM, or a manual `--obs-prns`
 list. With UBX, a PRN counts as observed when NAV-SIG GPS L1 C/A reached
 qualityInd >= 4 (code locked, the RTCM 1004 equivalent) during the warmup;
 qualityInd 2-3 is reported as `LIVE_WEAK`. SFRBX subframes 1-3 fill the

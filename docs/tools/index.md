@@ -35,7 +35,7 @@ Use these only over a qualified conducted path or inside verified shielding.
 
 | Script | What it does |
 |---|---|
-| `tools/ubx_tcp_bridge.py` | Shares one USB receiver over TCP without changing receiver settings (`--pps` for PPS metadata). See [ubx_tcp_bridge.py](ubx-tcp-bridge.md) |
+| `tools/ubx_tcp_bridge/` | Shares one USB receiver over TCP without changing receiver settings (`--pps` for PPS metadata). See [ubx_tcp_bridge](ubx-tcp-bridge.md) |
 | `tools/ubx_cold_start.py` | Forces a receiver cold start. **This changes receiver state** |
 | `tools/ubx_check_prused.py` | Shows whether the receiver uses a given satellite |
 | `tools/ubx_best_tuple.py` | Extracts transmit and receive times from a log. See [UBX best tuple](ubx-best-tuple.md) |

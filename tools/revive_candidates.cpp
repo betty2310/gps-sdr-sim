@@ -98,7 +98,7 @@ static void usage(const char *prog) {
       "  --rtcm-timeout-ms <ms>       RTCM read/connect timeout (default "
       "3000)\n"
       "  --ublox-tcp <host:port>      Live ZED-F9K/F9P UBX from "
-      "tools/ubx_tcp_bridge.py\n"
+      "ubx_tcp_bridge\n"
       "                               (replaces Trimble RTCM; needs NAV-SIG or "
       "NAV-SAT,\n"
       "                               SFRBX and NAV-TIMEGPS)\n"
@@ -119,7 +119,7 @@ static void usage(const char *prog) {
       "  %s -e hour1120.26n -l 21.0047844,105.8460541,5 \\\n"
       "    --rtcm-host 192.168.5.245 --rtcm-port 5005 \\\n"
       "    --rtcm-mount NAVIS --rtcm-user NAVIS:navis123\n"
-      "  /usr/bin/python3 tools/ubx_tcp_bridge.py --serial "
+      "  ./ubx_tcp_bridge --serial "
       "/dev/cu.usbmodemXXXX --port 5019 &\n"
       "  %s -e hour3410.26n -l 21.0046121,105.8464833,17 \\\n"
       "    --ublox-tcp 127.0.0.1:5019\n",
@@ -468,7 +468,7 @@ static bool sampleUblox(const Options &opt, LiveView *view) {
   }
   if (!ubx::supportedIdentity(s.identity))
     std::fprintf(stderr, "WARNING: no ZED-F9K/F9P MON-VER identity seen; run "
-                         "tools/ubx_tcp_bridge.py (it polls MON-VER).\n");
+                         "ubx_tcp_bridge (it polls MON-VER).\n");
 
   const bool use_sig = s.nav_sig_epochs > 0;
   if (!use_sig && s.nav_sat_epochs == 0) {

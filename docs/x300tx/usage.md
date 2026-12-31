@@ -86,12 +86,12 @@ reference branch. TCP supplies a receiver epoch estimate; it does not provide
 a physical GPS-labeled PPS edge.
 
 For a locally connected, already configured receiver, start the receive-only
-bridge (Python `pyserial` is required). The concise
+bridge (build it with `make ubx_tcp_bridge`). The concise
 [setup commands](commands.md) also show how to enable TIMEGPS before starting
 the bridge; it does not configure that message itself.
 
 ```sh
-python3 tools/ubx_tcp_bridge.py --serial /dev/cu.usbmodem11301 --port 5019
+./ubx_tcp_bridge --serial /dev/cu.usbmodem11301 --port 5019
 ```
 
 The bridge defaults to loopback, owns the serial port, and polls `MON-VER`,

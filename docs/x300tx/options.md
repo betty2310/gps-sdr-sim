@@ -57,7 +57,7 @@ $$
 
 | Option | Default | Description |
 |---|---|---|
-| `--ublox-time-tcp <host:port>` | — | **Use this for live revive.** Gets live GPS time & PPS metadata from `ubx_tcp_bridge.py` while reading navigation from frozen `-e`. Does **not** require `RXM-RAWX`. |
+| `--ublox-time-tcp <host:port>` | — | **Use this for live revive.** Gets live GPS time & PPS metadata from `ubx_tcp_bridge` while reading navigation from frozen `-e`. Does **not** require `RXM-RAWX`. |
 | `--ublox-tcp <host:port>` | — | Live UBX navigation + time (requires `RXM-RAWX` + `SFRBX`). **Rejects `-e` and `:revive`.** |
 | `--gps-pps` | off | Associate physical X300 PPS edges with `TIM-TP` / `NAV-TIMEGPS`. Requires `external` clock & time sources and bridge `--pps`. |
 | `--pps-host-utc-bound-sec <s>` | — | Operator-declared unsmeared host UTC error bound in `(0, 0.25]`. Required with `--gps-pps`. |
@@ -109,7 +109,7 @@ $$
 | Symptom / Error | Cause & Fix |
 |---|---|
 | `ERROR: -e and u-blox navigation input are mutually exclusive` | You passed `--ublox-tcp` instead of `--ublox-time-tcp`. Use `--ublox-time-tcp` for frozen RINEX + revive. |
-| `fresh CFG-TP5 or CFG-VALGET TIMEPULSE0 readback required` | Restart `tools/ubx_tcp_bridge.py` with `--pps`. |
+| `fresh CFG-TP5 or CFG-VALGET TIMEPULSE0 readback required` | Restart `ubx_tcp_bridge` with `--pps`. |
 | `no PPS edge detected before sync timeout` (especially on ZED-F9K) | F9K sets unlocked pulse length to `0`, so no PPS pulses appear until its time pulse locks (leap seconds valid + `TIM-TP` flowing). Wait a few minutes after F9K power-up, then retry `--check-pps`. |
 | `TIM-TP epoch disagrees with independent host UTC bound` | Host UTC clock error exceeds `--pps-host-utc-bound-sec`. Check `sntp -t 3 time.apple.com` and sync host time. |
 | `Revive PRN XX: no ephemeris found within 8.0h lookback` | Your frozen `-e` RINEX is too old or too short. Fetch a fresh archive covering the past 8 hours and re-run `revive_candidates`. |

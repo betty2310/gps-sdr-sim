@@ -18,7 +18,7 @@ with PRS10C 10 MHz (`REF IN`) and live-sky ZED-F9K/F9P 1 PPS (`PPS/TRIG IN`).
 `TIM-TP` label against `--pps-host-utc-bound-sec 0.2`.
 
 ```bash
-make x300tx revive_candidates
+make x300tx revive_candidates ubx_tcp_bridge
 
 # Check host UTC offset (must be unsmeared and |offset| + uncertainty < 0.2 s)
 sntp -t 3 time.apple.com
@@ -47,7 +47,7 @@ Keep this running for the whole session. `--pps` adds read-only `TIM-TP`, `CFG-T
 receiver configuration:
 
 ```bash
-/usr/bin/python3 tools/ubx_tcp_bridge.py \
+./ubx_tcp_bridge \
   --serial /dev/cu.usbmodem11301 --baud 115200 \
   --host 127.0.0.1 --port 5019 --pps
 ```

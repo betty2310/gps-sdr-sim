@@ -102,7 +102,7 @@ int connectTcp(const std::string &endpoint) {
   throw std::runtime_error("cannot connect to UBX TCP endpoint");
 }
 // CFG-TP-* TIMEPULSE0 keys (u-blox F9 interface description), as polled by
-// tools/ubx_tcp_bridge.py --pps.
+// ubx_tcp_bridge --pps.
 enum : uint32_t {
   TP_CABLE_DELAY = 0x30050001, TP_PERIOD = 0x40050002,
   TP_PERIOD_LOCK = 0x40050003, TP_LEN = 0x40050004, TP_LEN_LOCK = 0x40050005,

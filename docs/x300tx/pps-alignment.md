@@ -25,7 +25,7 @@ available. Some receiver firmware only supplies periodic TIM-TP despite polls;
 the player fails if consecutive labels are unavailable.
 
 ```sh
-rtk proxy /usr/bin/python3 tools/ubx_tcp_bridge.py \
+./ubx_tcp_bridge \
   --serial /dev/cu.usbmodem111301 --baud 115200 \
   --host 127.0.0.1 --port 5019 --pps
 ```

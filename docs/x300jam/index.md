@@ -23,7 +23,7 @@ external 10 MHz + GPS 1 PPS timing engine as [`x300tx`](../x300tx/index.md).
 Wiring is identical to [`x300tx`](../x300tx/index.md):
 
 <div class="wiring">
-<svg viewBox="0 0 780 282" role="img" aria-label="Wiring: PRS10C 10 MHz to X300 REF IN. Live-sky u-blox TIMEPULSE0 to X300 PPS/TRIG IN. The same u-blox over USB to ubx_tcp_bridge.py --pps, then x300jam, then I/Q to the X300. X300 TX/RX to a conducted or shielded DUT path.">
+<svg viewBox="0 0 780 282" role="img" aria-label="Wiring: PRS10C 10 MHz to X300 REF IN. Live-sky u-blox TIMEPULSE0 to X300 PPS/TRIG IN. The same u-blox over USB to ubx_tcp_bridge --pps, then x300jam, then I/Q to the X300. X300 TX/RX to a conducted or shielded DUT path.">
 <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="context-stroke"/></marker></defs>
 <rect x="1" y="1" width="176" height="56" rx="6"/>
 <text x="89" y="34" class="t">PRS10C</text>
@@ -40,7 +40,7 @@ Wiring is identical to [`x300tx`](../x300tx/index.md):
 <text x="716" y="106">shielded path</text>
 <rect x="250" y="222" width="328" height="58" rx="6"/>
 <text x="414" y="246" class="t">x300jam on the host</text>
-<text x="414" y="267" class="m">ubx_tcp_bridge.py --pps</text>
+<text x="414" y="267" class="m">ubx_tcp_bridge --pps</text>
 <path d="M178 29H390"/><text x="284" y="20">10 MHz</text>
 <path d="M178 130H390"/><text x="284" y="121">TIMEPULSE0, 1 PPS</text>
 <path class="d" d="M89 163V251H248"/><text x="168" y="242">USB, UBX</text>
@@ -108,6 +108,6 @@ when no other process is using the radio.
 
 - [Commands](commands.md): copy-pasteable preflight, finite-window, and `--stream` commands.
 - [Usage](usage.md): complete CLI option tables, live kinematics, amplitude headroom, fault contracts, and troubleshooting.
-- [`ubx_tcp_bridge.py`](../tools/ubx-tcp-bridge.md): the read-only USB-to-TCP bridge feeding `x300jam`.
+- [`ubx_tcp_bridge`](../tools/ubx-tcp-bridge.md): the read-only USB-to-TCP bridge feeding `x300jam`.
 - [PPS alignment](../x300tx/pps-alignment.md): shared hardware PPS association contract.
 - [2026-12-29 rand50 experiment](../experiments/rand50-selective-prn-jamming-2026-12-29.md): dual-SDR ZED-F9P PVT-denial and recovery proof.

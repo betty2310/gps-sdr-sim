@@ -151,7 +151,7 @@ reports unhealthy, and `OK` once usable.
   `MON-VER` (ZED-F9P or ZED-F9K), `NAV-TIMEGPS`, 3D `NAV-PVT`, and healthy `RXM-SFRBX`
   (SF1–SF3) for every PRN in `--prns`. `RXM-RAWX` is **not** required (so ZED-F9K works
   out of the box). With `--gps-pps`, `TIM-TP`, `NAV-TIMELS`, and `CFG-TP5`/`CFG-VALGET`
-  are also required via `tools/ubx_tcp_bridge.py --pps`.
+  are also required via `ubx_tcp_bridge --pps`.
 - **Fatal stop conditions**: external 10 MHz unlock, TX LO unlock, PPS loss or drift
   $> 1\ \mu\text{s}$ from the frozen GPS mapping, `TIM-TP` / `NAV-TIMEGPS` timeout,
   receiver reset or leap-second event, UHD underflow (`U`), late packet (`L`), sequence
@@ -161,7 +161,7 @@ reports unhealthy, and `OK` once usable.
 
 | Error | Cause & Fix |
 |---|---|
-| `waiting for CFG-TP5/CFG-VALGET and NAV-TIMELS (bridge --pps)` | Restart `tools/ubx_tcp_bridge.py` with `--pps`. |
+| `waiting for CFG-TP5/CFG-VALGET and NAV-TIMELS (bridge --pps)` | Restart `ubx_tcp_bridge` with `--pps`. |
 | `PRN X missing SF1,SF2,SF3` | Target PRN is not tracked by the live-sky reference receiver, or warmup ended before its 30 s LNAV broadcast completed. Increase `--ublox-warmup-sec` or verify visible PRNs. |
 | `TIM-TP epoch disagrees with independent host UTC bound` | Host UTC clock offset exceeds `--pps-host-utc-bound-sec`. Check `sntp -t 3 time.apple.com` and sync the host clock. |
 | `external frequency reference is not locked` | Check PRS10C 10 MHz cable and output level into X300 `REF IN`. |

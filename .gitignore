@@ -86,6 +86,8 @@ sdr-monitor/*
 !sdr-monitor/cw-dataset-receiver.conf
 /x300tx
 /x300jam
+/ubx_tcp_bridge
+/tools/ubx_tcp_bridge/target/
 
 tx
 bladetx

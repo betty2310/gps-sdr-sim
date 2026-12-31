@@ -112,6 +112,7 @@ make jammertx     # live jammer-only via bladeRF (needs libbladeRF)
 make bladetx      # live bladeRF: revive-spoofing + matched-code (needs libbladeRF)
 make x300tx       # X300 scenarios, UBX live GPS and matched-code (needs UHD/Boost)
 make revive_candidates
+make ubx_tcp_bridge   # USB -> TCP bridge for live UBX (needs a Rust toolchain)
 make USER_MOTION_SIZE=4000 gps-sdr-sim   # for user-motion files longer than the default
 
 # Tests
@@ -121,6 +122,7 @@ make test-bladetx-matched    # hardware-independent bladeRF matched-code CLI che
 make test-x300tx-matched     # hardware-independent X300 matched-code CLI check
 make test-x300-timing       # timing/sender and no-hardware CLI checks
 make test-ubx               # UBX/LNAV, PPS association, fake-radio live revive, CLI/replay
+make test-ubx-bridge        # Rust bridge: unit tests + pseudo-terminal receiver, no hardware
 make test-mixed-gps-timing  # offline mixed-signal timing analysis regression
 ```
 
@@ -165,7 +167,7 @@ shared jammer source -> TX conditioning -> jammertx / bladetx / x300tx -> conduc
   target ephemerides and excludes PRNs the reference receiver sees now: live
   ZED-F9K/F9P UBX via the bridge (`--ublox-tcp`, NAV-SIG L1 C/A + SFRBX), legacy
   Trimble RTCM, or manual `--obs-prns`. It does not establish RF safety or future absence.
-- **`tools/ubx_tcp_bridge.py`** — one USB owner with read-only loopback fanout;
+- **`ubx_tcp_bridge`** (`tools/ubx_tcp_bridge/`, Rust) — one USB owner with read-only loopback fanout;
   `--pps` polls pulse/configuration/leap metadata without changing receiver settings.
   The player, not the bridge alone, associates these labels with physical X300 edges.
 - **`tools/analyze_mixed_gps_timing.py`** — offline mixed-signal timing analysis;

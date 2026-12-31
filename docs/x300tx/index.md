@@ -23,7 +23,7 @@ associated with hardware 1 PPS (`--ublox-time-tcp` + `--gps-pps`).
 ## Wiring
 
 <div class="wiring">
-<svg viewBox="0 0 780 282" role="img" aria-label="Wiring: PRS10C 10 MHz to X300 REF IN. Live-sky u-blox TIMEPULSE0 to X300 PPS/TRIG IN. The same u-blox over USB to ubx_tcp_bridge.py --pps, then x300tx, then I/Q to the X300. X300 TX/RX B to a conducted or shielded DUT path.">
+<svg viewBox="0 0 780 282" role="img" aria-label="Wiring: PRS10C 10 MHz to X300 REF IN. Live-sky u-blox TIMEPULSE0 to X300 PPS/TRIG IN. The same u-blox over USB to ubx_tcp_bridge --pps, then x300tx, then I/Q to the X300. X300 TX/RX B to a conducted or shielded DUT path.">
 <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="context-stroke"/></marker></defs>
 <rect x="1" y="1" width="176" height="56" rx="6"/>
 <text x="89" y="34" class="t">PRS10C</text>
@@ -40,7 +40,7 @@ associated with hardware 1 PPS (`--ublox-time-tcp` + `--gps-pps`).
 <text x="716" y="106">shielded path</text>
 <rect x="250" y="222" width="328" height="58" rx="6"/>
 <text x="414" y="246" class="t">x300tx on the host</text>
-<text x="414" y="267" class="m">ubx_tcp_bridge.py --pps</text>
+<text x="414" y="267" class="m">ubx_tcp_bridge --pps</text>
 <path d="M178 29H390"/><text x="284" y="20">10 MHz</text>
 <path d="M178 130H390"/><text x="284" y="121">TIMEPULSE0, 1 PPS</text>
 <path class="d" d="M89 163V251H248"/><text x="168" y="242">USB, UBX</text>
@@ -53,7 +53,7 @@ associated with hardware 1 PPS (`--ublox-time-tcp` + `--gps-pps`).
   shielded DUT path.
 - Keep the reference F9K/F9P antenna seeing **authentic live sky only**; transmitted
   revive PRNs must never leak back into the reference receiver.
-- USB time/pulse metadata (`ubx_tcp_bridge.py --pps`) must come from the **exact same
+- USB time/pulse metadata (`ubx_tcp_bridge --pps`) must come from the **exact same
   receiver** whose `TIMEPULSE0` drives X300 `PPS/TRIG IN`.
 
 ## How live revive works
@@ -76,7 +76,7 @@ Run these steps in order — steps 1 through 4 transmit **zero RF**:
 
 | Step | Command / Tool | Purpose |
 |---|---|---|
-| **1** | [`tools/ubx_tcp_bridge.py --pps`](../tools/ubx-tcp-bridge.md) | Own the reference F9K/F9P USB port and fan out raw UBX + read-only PPS polls |
+| **1** | [`ubx_tcp_bridge --pps`](../tools/ubx-tcp-bridge.md) | Own the reference F9K/F9P USB port and fan out raw UBX + read-only PPS polls |
 | **2** | [`revive_candidates --ublox-tcp`](../tools/revive-candidates.md) | Scan your frozen RINEX and pick `OK` PRNs absent from the live sky |
 | **3** | `x300tx --check-time` and `--check-pps` | Verify live GPS time, PRS10C 10 MHz lock, and 3 hardware PPS edge associations |
 | **4** | `x300tx --check-start` | Verify revive template scan, prebuffer latency, and hardware deadline (no TX streamer) |

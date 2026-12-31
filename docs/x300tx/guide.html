@@ -807,7 +807,7 @@
           <!-- Host MacBook -->
           <rect x="308" y="156" width="246" height="90" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
           <text x="431" y="179" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0c4a6e">Host Mac (UHD 4.10 + Bridge)</text>
-          <text x="431" y="198" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.8" fill="#0369a1">ubx_tcp_bridge.py --pps :5019</text>
+          <text x="431" y="198" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.8" fill="#0369a1">ubx_tcp_bridge --pps :5019</text>
           <text x="431" y="216" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.8" fill="#0369a1">./x300tx --ublox-time-tcp --gps-pps</text>
           <text x="431" y="234" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#075985">Frozen RINEX (-e hour2710.26n) · SNTP &lt; 0.2s</text>
 
@@ -1127,7 +1127,7 @@
             <div class="code-head-left">Terminal 1 — Setup &amp; Host Clock Check</div>
             <button type="button" class="copy-btn" data-copy-target="step1Code">Copy</button>
           </div>
-          <pre id="step1Code">make x300tx revive_candidates
+          <pre id="step1Code">make x300tx revive_candidates ubx_tcp_bridge
 /usr/bin/python3 -m serial.tools.list_ports -v
 
 # Read-only UTC check: |offset| + uncertainty must be &lt; 0.2 s
@@ -1151,7 +1151,7 @@ sntp -t 3 time.apple.com</pre>
             <div class="code-head-left">Terminal 1 — UBX Bridge (replace serial port if changed)</div>
             <button type="button" class="copy-btn" data-copy-target="step2Code">Copy</button>
           </div>
-          <pre id="step2Code">/usr/bin/python3 tools/ubx_tcp_bridge.py \
+          <pre id="step2Code">./ubx_tcp_bridge \
   --serial /dev/cu.usbmodem111201 \
   --baud 115200 \
   --host 127.0.0.1 \
@@ -1658,7 +1658,7 @@ G_model(n) = G_ref + (H_start - H_ref) + n / Fs_actual + tx_path_delay - sky_pat
             On ZED-F9K, unlocked pulse length is <code>0</code>, so <strong>no PPS edges fire</strong> until its time pulse &amp; leap seconds lock (took ~7 min on 28 Sep even after 3D fix).
           </p>
           <ul style="margin:6px 0 0 18px; padding:0; font-size:13px; color:var(--text-muted);">
-            <li>Verify <code>tools/ubx_tcp_bridge.py</code> was started with <code>--pps</code>.</li>
+            <li>Verify <code>ubx_tcp_bridge</code> was started with <code>--pps</code>.</li>
             <li>Wait until <code>--check-time</code> reports valid GPS time and leap seconds, then run <code>--check-pps</code>.</li>
             <li>If <code>NAV-TIMEGPS</code> is off, stop the bridge and enable msgClass <code>0x01</code> msgID <code>0x20</code> at rate 1.</li>
           </ul>

@@ -17,6 +17,7 @@ The programs that drive a radio are built separately, because they need extra li
 
 ```sh
 make x300tx     # needs UHD and Boost
+make ubx_tcp_bridge  # needs a Rust toolchain
 make bladetx    # needs libbladeRF
 make jammertx   # needs libbladeRF
 ```

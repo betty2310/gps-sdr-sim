@@ -15,7 +15,7 @@ the serial port and verify physical RF containment before transmitting.
 ## 1. Build and unit tests
 
 ```bash
-make x300jam
+make x300jam ubx_tcp_bridge
 make test-x300jam
 ```
 
@@ -38,12 +38,12 @@ sntp -t 3 time.apple.com
 /usr/bin/python3 -m serial.tools.list_ports -v
 
 # Terminal 1: start read-only USB -> TCP UBX bridge with --pps
-/usr/bin/python3 tools/ubx_tcp_bridge.py \
+./ubx_tcp_bridge \
   --serial /dev/cu.usbmodem111301 --baud 115200 \
   --host 127.0.0.1 --port 5019 --pps
 ```
 
-See [`ubx_tcp_bridge.py`](../tools/ubx-tcp-bridge.md) for bridge details and JSON status output.
+See [`ubx_tcp_bridge`](../tools/ubx-tcp-bridge.md) for bridge details and JSON status output.
 
 ## 3. No-RF preflight checks
 

@@ -1,6 +1,6 @@
 # Makefile for Linux etc.
 
-.PHONY: all clean time test test-x300-timing test-ubx test-x300tx-matched test-bladetx-matched test-mixed-gps-timing
+.PHONY: all clean time test test-x300-timing test-ubx test-x300tx-matched test-bladetx-matched test-mixed-gps-timing test-ubx-bridge
 all: gps-sdr-sim jammergen matchedgen iqmix
 
 rtcm3_inspect: tools/rtcm3_inspect.c
@@ -91,6 +91,18 @@ bladetx: player/bladetx.cpp player/bladetx_matched.hpp player/matched_code_align
 revive_candidates: tools/revive_candidates.cpp player/rtcm3_nav.o player/ubx_receiver.o player/gps_lnav.o gpssim-lib.o $(GPS_CA_OBJ) gpssim.h
 	${CXX} -O3 -Wall -std=c++17 -pthread -isystem . tools/revive_candidates.cpp player/rtcm3_nav.o player/ubx_receiver.o player/gps_lnav.o gpssim-lib.o $(GPS_CA_OBJ) ${LDFLAGS} -o $@
 
+# USB -> TCP bridge for live UBX (needs a Rust toolchain). The old binary is
+# removed first: macOS kills a signed program that is overwritten in place.
+BRIDGE_DIR=tools/ubx_tcp_bridge
+ubx_tcp_bridge: $(BRIDGE_DIR)/Cargo.toml $(BRIDGE_DIR)/Cargo.lock $(wildcard $(BRIDGE_DIR)/src/*.rs)
+	cargo build --release --locked --manifest-path $(BRIDGE_DIR)/Cargo.toml --target-dir $(BRIDGE_DIR)/target
+	rm -f $@
+	cp $(BRIDGE_DIR)/target/release/$@ $@
+
+test-ubx-bridge: ubx_tcp_bridge
+	cargo test --locked --manifest-path $(BRIDGE_DIR)/Cargo.toml --target-dir $(BRIDGE_DIR)/target
+	python3 tests/test_ubx_tcp_bridge.py
+
 tests/test_parse_synth_revive: tests/test_parse_synth_revive.c gpssim.c gpssim.h $(GPS_CA_OBJ)
 	${CC} ${CFLAGS} -DGPS_SDR_SIM_LIB -isystem . tests/test_parse_synth_revive.c gpssim.c $(GPS_CA_OBJ) ${LDFLAGS} -o $@
 
@@ -175,6 +187,7 @@ tx: tx_samples_from_file.cpp
 	fi;
 
 clean:
+	rm -rf ubx_tcp_bridge $(BRIDGE_DIR)/target
 	rm -f tests/test_x300_pps tests/test_x300_live_revive
 	rm -f tests/test_ubx_receiver player/ubx_receiver.o player/gps_lnav.o
 	rm -f tests/test_x300_timing tests/test_nav_timing
